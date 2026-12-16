@@ -1,0 +1,26 @@
+:root {
+  font-family: 'DM Sans', 'Segoe UI', sans-serif;
+
+  --bg: #37483c;
+  --surface: #b9acac;
+  --green-dark: #153F30;
+  --green-main: #21865B;
+  --green-accent: #35A675;
+  --text-main: #294536;
+  --text-muted: #78877D;
+  --border: #E2EAE3;
+
+  color: var(--text-main);
+  background: var(--bg);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+html,
+body,
+#root {
+  margin: 0;
+  border: 0;
+}
