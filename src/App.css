@@ -13,7 +13,11 @@
 
 .navbar {
   height: 84px;
-  background: #919e94;
+  background: #F5F8F5;
+  border-bottom: 1px solid #E2EAE3;
+  position: relative;
+  z-index: 20;
+}
   border-bottom: 1px solid #e9eee9;
   position: relative;
   z-index: 20;
