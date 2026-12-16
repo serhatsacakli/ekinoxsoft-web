@@ -5,8 +5,6 @@ import {
   Boxes,
   Factory,
   FolderKanban,
-  Menu,
-  X,
   ShieldCheck,
   Zap,
   BarChart3,
@@ -74,11 +72,8 @@ function Logo() {
   )
 }
 
-function App() {
-  const [menuOpen, setMenuOpen] = useState(false)
+function Home() {
   const [formMessage, setFormMessage] = useState('')
-
-  const closeMenu = () => setMenuOpen(false)
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -89,32 +84,7 @@ function App() {
 
   return (
     <div className="site-shell">
-      <header className="navbar">
-        <div className="container nav-inner">
-          <Logo />
 
-          <button
-            className="mobile-menu-button"
-            onClick={() => setMenuOpen(!menuOpen)}
-            aria-label={menuOpen ? 'Menüyü kapat' : 'Menüyü aç'}
-            aria-expanded={menuOpen}
-          >
-            {menuOpen ? <X /> : <Menu />}
-          </button>
-
-          <nav className={`nav-links ${menuOpen ? 'nav-open' : ''}`}>
-            <a href="#home" onClick={closeMenu}>Ana Sayfa</a>
-            <a href="#solutions" onClick={closeMenu}>Çözümler</a>
-            <a href="#about" onClick={closeMenu}>Hakkımızda</a>
-            <a href="#pricing" onClick={closeMenu}>Fiyatlandırma</a>
-            <a href="#contact" className="nav-cta" onClick={closeMenu}>
-              Demo Talep Et <ArrowUpRight size={16} />
-            </a>
-          </nav>
-        </div>
-      </header>
-
-      <main>
         <section className="hero-section" id="home">
           <div className="hero-grid-pattern" />
           <div className="container hero-content">
@@ -406,29 +376,8 @@ function App() {
             </form>
           </div>
         </section>
-      </main>
-
-      <footer className="footer">
-        <div className="container footer-main">
-          <div className="footer-brand">
-            <Logo />
-            <p>Smarter Systems. Stronger Businesses.</p>
-          </div>
-          <div className="footer-links">
-            <a href="#home">Ana Sayfa</a>
-            <a href="#solutions">Çözümler</a>
-            <a href="#about">Hakkımızda</a>
-            <a href="#pricing">Fiyatlandırma</a>
-            <a href="#contact">İletişim</a>
-          </div>
-        </div>
-        <div className="container footer-bottom">
-          <span>© {new Date().getFullYear()} EkinoxSoft. Tüm hakları saklıdır.</span>
-          <span>Designed for a smarter future.</span>
-        </div>
-      </footer>
     </div>
   )
 }
 
-export default App
+export default Home

@@ -13,9 +13,8 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/" element={<Home />} />
-
         <Route element={<Layout />}>
+          <Route path="/" element={<Home />} />
           <Route path="/erp" element={<ERP />} />
           <Route path="/production" element={<Production />} />
           <Route path="/projects" element={<Projects />} />
