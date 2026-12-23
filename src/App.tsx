@@ -1,5 +1,6 @@
-import { BrowserRouter, Routes, Route } from 'react-router-dom'
+﻿import { BrowserRouter, Routes, Route } from 'react-router-dom'
 
+import { language } from './language'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import ERP from './pages/ERP'
@@ -11,7 +12,7 @@ import Contact from './pages/Contact'
 
 function App() {
   return (
-    <BrowserRouter>
+    <BrowserRouter basename={language === 'en' ? '/en' : '/'}>
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
