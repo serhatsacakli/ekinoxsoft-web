@@ -1,12 +1,13 @@
+﻿import { usePageLocation } from '../usePageLocation'
 import { useState } from 'react'
-import { Link, NavLink, useLocation } from 'react-router-dom'
+import { Link, NavLink } from 'react-router-dom'
 import { ArrowUpRight, Menu, X } from 'lucide-react'
 import { demoLabel, language, localize, siteLinks } from '../language'
 
 export default function Navbar() {
   const [menuOpen, setMenuOpen] = useState(false)
   const closeMenu = () => setMenuOpen(false)
-  const { pathname, search, hash } = useLocation()
+  const { pathname, search, hash } = usePageLocation()
   const alternateLanguage = localize('en', 'tr')
   const alternatePath = (language === 'en' ? '' : '/en') + pathname + search + hash
 

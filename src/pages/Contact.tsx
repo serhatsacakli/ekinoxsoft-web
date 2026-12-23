@@ -1,10 +1,10 @@
 ﻿import { localize } from '../language'
 import { useState } from 'react'
-import { useSearchParams } from 'react-router-dom'
+import { usePageLocation } from '../usePageLocation'
 
 export default function Contact() {
   const [submitted, setSubmitted] = useState(false)
-  const [searchParams] = useSearchParams()
+  const searchParams = new URLSearchParams(usePageLocation().search)
   const plan = searchParams.get('plan')
   const selectedPlan = plan && /^(Basic|Plus|Pro|Extreme)$/u.test(plan) ? plan : null
 

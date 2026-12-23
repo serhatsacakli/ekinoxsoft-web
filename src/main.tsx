@@ -1,17 +1,28 @@
 ﻿import { StrictMode } from 'react'
-import { createRoot } from 'react-dom/client'
-import baseStyles from './index.css?inline'
-import appStyles from './App.css?inline'
-import homeStyles from './pages/Home.css?inline'
-import App from './App.tsx'
-import { language, localize } from './language'
+import { createRoot, hydrateRoot } from 'react-dom/client'
+import { BrowserRouter } from 'react-router-dom'
+import App from './App'
+import { language } from './language'
+import { styles } from './styles'
 
 document.documentElement.lang = language
-document.title = localize('21/23 Coreware | ERP, Üretim ve Proje Yönetimi', '21/23 Coreware | ERP, Production and Project Management')
+if (import.meta.env.DEV) {
+  const style = document.createElement('style')
+  style.textContent = styles
+  document.head.append(style)
+}
 
-createRoot(document.getElementById('root')!).render(
+const root = document.getElementById('root')!
+const app = (
   <StrictMode>
-    <style>{[baseStyles, appStyles, homeStyles].join('\n')}</style>
-    <App />
-  </StrictMode>,
+    <BrowserRouter basename={language === 'en' ? '/en/' : '/'}>
+      <App />
+    </BrowserRouter>
+  </StrictMode>
 )
+
+if (root.hasChildNodes()) {
+  hydrateRoot(root, app)
+} else {
+  createRoot(root).render(app)
+}

@@ -1,4 +1,5 @@
-﻿import { localize } from '../language'
+﻿import CommonQuestions from '../components/CommonQuestions'
+import { localize } from '../language'
 import { CalendarDays, ClipboardList, PackageCheck } from 'lucide-react'
 import DetailGuide from '../components/DetailGuide'
 
@@ -10,13 +11,16 @@ const steps = [
 
 export default function Production() {
   return (
-    <DetailGuide
-      title={localize("Üretim Yönetimi", "Production Management")}
-      intro={localize("Ne üreteceğinizi, ne kadar malzeme gerektiğini ve işin hangi aşamada olduğunu tek yerden takip edin.", "See what to make, how much material you need and how far along each job is, all in one place.")}
-      exampleTitle={localize("Günlük işlerde nasıl kullanılır?", "How does it work day to day?")}
-      example={localize("Örneğin cuma gününe kadar 100 parça üretmeniz gerekiyor. Önce malzemeyi kontrol eder, ardından yapılacak işi üretim ekibine atarsınız. Ekip 60 parçayı tamamladığında kalan 40 parçayı ve teslim tarihini aynı ekrandan görürsünüz.", "Say you need to make 100 parts by Friday. Check your materials, then assign the job to the production team. When 60 parts are finished, you can see the remaining 40 and the due date on the same screen.")}
-      outcome={localize("Bir malzeme eksildiğinde veya iş geciktiğinde, ekibiniz hangi siparişin etkilendiğini görüp planı güncelleyebilir.", "If materials run low or a job falls behind, your team can see which order is affected and update the schedule.")}
-      steps={steps}
-    />
+    <>
+      <DetailGuide
+        title={localize("Üretim Yönetimi", "Production Management")}
+        intro={localize("Ne üreteceğinizi, ne kadar malzeme gerektiğini ve işin hangi aşamada olduğunu tek yerden takip edin.", "See what to make, how much material you need and how far along each job is, all in one place.")}
+        exampleTitle={localize("Günlük işlerde nasıl kullanılır?", "How does it work day to day?")}
+        example={localize("Örneğin cuma gününe kadar 100 parça üretmeniz gerekiyor. Önce malzemeyi kontrol eder, ardından yapılacak işi üretim ekibine atarsınız. Ekip 60 parçayı tamamladığında kalan 40 parçayı ve teslim tarihini aynı ekrandan görürsünüz.", "Say you need to make 100 parts by Friday. Check your materials, then assign the job to the production team. When 60 parts are finished, you can see the remaining 40 and the due date on the same screen.")}
+        outcome={localize("Bir malzeme eksildiğinde veya iş geciktiğinde, ekibiniz hangi siparişin etkilendiğini görüp planı güncelleyebilir.", "If materials run low or a job falls behind, your team can see which order is affected and update the schedule.")}
+        steps={steps}
+      />
+      <CommonQuestions topic="production" />
+    </>
   )
 }

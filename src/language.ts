@@ -1,4 +1,4 @@
-export const language = /^\/en(?:\/|$)/u.test(window.location.pathname) ? 'en' : 'tr'
+﻿export const language = import.meta.env.SSR ? import.meta.env.VITE_RENDER_LANGUAGE : /^\/en(?:\/|$)/u.test(window.location.pathname) ? 'en' : 'tr'
 
 export function localize<T>(turkish: T, english: T): T {
   return language === 'en' ? english : turkish

@@ -129,3 +129,11 @@ main { flex: 1; }
 @media (min-width: 1121px) {
   .navbar .nav-links { margin-left: auto; }
 }
+
+.common-questions { padding-bottom: clamp(48px, 7vw, 90px); }
+.common-questions h2 { font-size: clamp(1.6rem, 3vw, 2.25rem); letter-spacing: -.04em; margin: 0 0 22px; }
+.common-questions details { border-top: 1px solid #cbdace; }
+.common-questions summary { cursor: pointer; padding: 18px 0; font-weight: 650; line-height: 1.5; }
+.common-questions p { max-width: 75ch; margin: 0 0 22px; line-height: 1.7; color: #435e50; }
+.common-questions > div { display: flex; gap: 12px 28px; flex-wrap: wrap; margin-top: 22px; }
+.common-questions a { color: #076a41; font-weight: 600; text-underline-offset: 4px; }

@@ -1,6 +1,6 @@
-﻿import { BrowserRouter, Routes, Route } from 'react-router-dom'
+﻿import { Routes, Route, useLocation } from 'react-router-dom'
 
-import { language } from './language'
+import Metadata from './Metadata'
 import Layout from './components/Layout'
 import Home from './pages/Home'
 import ERP from './pages/ERP'
@@ -12,7 +12,8 @@ import Contact from './pages/Contact'
 
 function App() {
   return (
-    <BrowserRouter basename={language === 'en' ? '/en' : '/'}>
+    <>
+      <Metadata path={useLocation().pathname.replace(/\/$/u, '') || '/'} />
       <Routes>
         <Route element={<Layout />}>
           <Route path="/" element={<Home />} />
@@ -24,7 +25,7 @@ function App() {
           <Route path="/contact" element={<Contact />} />
         </Route>
       </Routes>
-    </BrowserRouter>
+    </>
   )
 }
 

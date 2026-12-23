@@ -2,15 +2,36 @@
 import { ArrowDown, ArrowUpRight, Boxes, Factory, FolderKanban, LayoutDashboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
+const siteIdentity = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {
+      '@type': 'Organization',
+      '@id': 'https://2123coreware.com/#organization',
+      name: '21/23 Coreware',
+      url: 'https://2123coreware.com/',
+      logo: 'https://2123coreware.com/coreware-logo.svg',
+    },
+    {
+      '@type': 'WebSite',
+      name: '21/23 Coreware',
+      url: 'https://2123coreware.com/',
+      inLanguage: ['tr', 'en'],
+      publisher: { '@id': 'https://2123coreware.com/#organization' },
+    },
+  ],
+}
+
 const solutions = [
-  { path: '/erp', icon: Boxes, title: localize("ERP Çözümleri", "ERP Solutions"), description: localize("Stokta ne kaldığını, hangi siparişlerin beklediğini ve ne zaman alım yapmanız gerektiğini tek yerden görün.", "See what is in stock, which orders are pending and when to reorder.") },
-  { path: '/production', icon: Factory, title: localize("Üretim Yönetimi", "Production Management"), description: localize("Üretimi planlayın, iş emirlerini yönetin ve operasyonların ilerleyişini takip edin.", "Plan production, manage work orders and track progress.") },
+  { path: '/erp', icon: Boxes, title: localize("ERP Çözümleri", "ERP Solutions"), description: localize("Stok ve sipariş takibini tek yerden yapın. Depoda ne kaldığını ve ne zaman alım yapmanız gerektiğini görün.", "See what is in stock, which orders are pending and when to reorder.") },
+  { path: '/production', icon: Factory, title: localize("Üretim Yönetimi", "Production Management"), description: localize("Üretim takip programıyla iş emirlerini planlayın, hangi siparişin hangi aşamada olduğunu görün.", "Plan production, manage work orders and track progress.") },
   { path: '/projects', icon: FolderKanban, title: localize("Proje Yönetimi", "Project Management"), description: localize("Görevleri ekiplerinize dağıtın, teslim tarihlerini ve proje ilerlemesini izleyin.", "Assign work to your team and keep track of deadlines and project progress.") },
 ]
 
 export default function Home() {
   return (
     <>
+      <script type="application/ld+json">{JSON.stringify(siteIdentity)}</script>
       <section className="core-hero">
         <div className="container core-hero-inner">
           <div>
