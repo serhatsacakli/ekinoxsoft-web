@@ -1,7 +1,6 @@
 ﻿import { localize } from '../language'
 import { ArrowDown, ArrowUpRight, Boxes, Factory, FolderKanban, LayoutDashboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
-import './Home.css'
 
 const solutions = [
   { path: '/erp', icon: Boxes, title: localize("ERP Çözümleri", "ERP Solutions"), description: localize("Stokta ne kaldığını, hangi siparişlerin beklediğini ve ne zaman alım yapmanız gerektiğini tek yerden görün.", "See what is in stock, which orders are pending and when to reorder.") },
