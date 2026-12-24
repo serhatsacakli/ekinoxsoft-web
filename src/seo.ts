@@ -1,4 +1,4 @@
-﻿import { localize } from './language'
+import { localize } from './language'
 
 export const origin = 'https://2123coreware.com'
 
@@ -12,8 +12,8 @@ export const pages = {
     ['ERP Software for Inventory and Order Tracking', 'Track stock levels, customer orders and purchasing needs in one system. See how warehouse, sales and purchasing teams work from the same records.'],
   ),
   '/ai': localize(
-    ['Coreware AI | Kurumsal Yapay Zekâ Çözümleri', 'Şirketinize özel yapay zekâ asistanı konseptini, doküman analizi, ERP ve CRM entegrasyonu, otomasyon ve güvenli erişim seçenekleriyle keşfedin.'],
-    ['Coreware AI | Enterprise AI Solutions', 'Explore a tailored enterprise AI assistant concept for business knowledge, document analysis, ERP and CRM integrations, automation and controlled access.'],
+    ['Coreware AI | İşinizle Entegre Yapay Zekâ Asistanınız', 'Şirketinize özel yapay zekâ asistanı konseptini, doküman analizi, ERP ve CRM entegrasyonu, otomasyon ve güvenli erişim seçenekleriyle keşfedin.'],
+    ['Coreware AI | Your AI Assistant, Integrated with Your Business', 'Explore a tailored enterprise AI assistant concept for business knowledge, document analysis, ERP and CRM integrations, automation and controlled access.'],
   ),
   '/production': localize(
     ['Üretim Takip Programı ve İş Emri Planlama', 'Atölye ve fabrikalar için üretim programıyla hammadde ihtiyacını planlayın, iş emirlerini ve tamamlanan ürünleri takip edin.'],
