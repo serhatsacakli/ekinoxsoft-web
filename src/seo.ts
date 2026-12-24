@@ -4,12 +4,16 @@ export const origin = 'https://2123coreware.com'
 
 export const pages = {
   '/': localize(
-    ['ERP, Üretim ve Proje Yönetimi Yazılımı', 'Stok, sipariş, satın alma, üretim ve proje takibini 21/23 Coreware ile tek yerde yönetin. Ekibinize uygun yazılım paketlerini karşılaştırın.'],
-    ['ERP, Production and Project Management Software', 'Manage inventory, orders, purchasing, production and projects in one place with 21/23 Coreware. Compare software plans for your team.'],
+    ['ERP, Üretim, Proje Yönetimi ve Kurumsal Yapay Zekâ', 'Stok, sipariş, satın alma, üretim ve proje takibini 21/23 Coreware ile tek yerde yönetin. Yazılım paketlerini karşılaştırın ve kurumsal yapay zekâ konseptimizi keşfedin.'],
+    ['ERP, Production, Project Management and Enterprise AI', 'Manage inventory, orders, purchasing, production and projects in one place with 21/23 Coreware. Compare software plans and explore our enterprise AI concept.'],
   ),
   '/erp': localize(
     ['ERP ve Stok Takip Programı', 'Depodaki ürün miktarını, müşteri siparişlerini ve satın alma ihtiyaçlarını tek ekrandan takip edin. ERP’nin günlük işlerde nasıl kullanıldığını inceleyin.'],
     ['ERP Software for Inventory and Order Tracking', 'Track stock levels, customer orders and purchasing needs in one system. See how warehouse, sales and purchasing teams work from the same records.'],
+  ),
+  '/ai': localize(
+    ['Coreware AI | Kurumsal Yapay Zekâ Çözümleri', 'Şirketinize özel yapay zekâ asistanı konseptini, doküman analizi, ERP ve CRM entegrasyonu, otomasyon ve güvenli erişim seçenekleriyle keşfedin.'],
+    ['Coreware AI | Enterprise AI Solutions', 'Explore a tailored enterprise AI assistant concept for business knowledge, document analysis, ERP and CRM integrations, automation and controlled access.'],
   ),
   '/production': localize(
     ['Üretim Takip Programı ve İş Emri Planlama', 'Atölye ve fabrikalar için üretim programıyla hammadde ihtiyacını planlayın, iş emirlerini ve tamamlanan ürünleri takip edin.'],
@@ -28,8 +32,8 @@ export const pages = {
     ['About Us', 'Discover how 21/23 Coreware builds business software that helps sales, warehouse and production teams work from shared records and manage projects.'],
   ),
   '/contact': localize(
-    ['İletişim ve Yazılım Demosu', 'ERP, üretim planlama ve proje yönetimi ihtiyaçlarınız için 21/23 Coreware demo talep formunu önizleyin.'],
-    ['Contact and Software Demo', 'Preview the 21/23 Coreware demo request form for your ERP, production planning and project management needs.'],
+    ['İletişim ve Yazılım Demosu', 'ERP, üretim planlama, proje yönetimi ve yapay zekâ ihtiyaçlarınız için 21/23 Coreware demo talep formunu önizleyin.'],
+    ['Contact and Software Demo', 'Preview the 21/23 Coreware demo request form for your ERP, production planning, project management and enterprise AI needs.'],
   ),
 }
 

@@ -11,6 +11,7 @@ export const siteLinks = [
   { path: '/erp', label: localize('ERP Çözümleri', 'ERP Solutions') },
   { path: '/production', label: localize('Üretim Yönetimi', 'Production Management') },
   { path: '/projects', label: localize('Proje Yönetimi', 'Project Management') },
+  { path: '/ai', label: localize('Yapay Zekâ', 'AI Solutions') },
   { path: '/pricing', label: localize('Paketler', 'Plans') },
   { path: '/about', label: localize('Hakkımızda', 'About') },
 ]

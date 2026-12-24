@@ -41,7 +41,7 @@ main { flex: 1; }
 .contact-form textarea { resize: vertical; }
 .contact-form button { justify-self: start; }
 .contact-form .form-message { min-height: 1.5em; margin: 0; font-size: .9rem; }
-@media (max-width: 1120px) {
+@media (max-width: 1270px) {
   .mobile-menu-button { margin-left: auto; display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #d8e5dc; border-radius: 7px; background: #fff; color: #153f30; cursor: pointer; }
   .nav-links { display: none; position: absolute; inset: 100% 0 auto; padding: 8px 24px 18px; background: #fff; border-bottom: 1px solid #d8e5dc; }
   .nav-links.nav-open { display: grid; gap: 0; }
@@ -126,7 +126,7 @@ main { flex: 1; }
   text-decoration: none;
 }
 .language-link:hover { background: #e6f2e8; }
-@media (min-width: 1121px) {
+@media (min-width: 1271px) {
   .navbar .nav-links { margin-left: auto; }
 }
 

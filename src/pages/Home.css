@@ -44,7 +44,7 @@
 .core-preview-row { margin-top: 7px; padding: 8px 11px; border-radius: 6px; color: #076a41; font-size: .8rem; font-weight: 650; }
 .core-solutions { padding-block: clamp(46px, 6vw, 84px); scroll-margin-top: 84px; }
 .core-solutions h2, .core-demo h2 { margin: 0; font-size: clamp(1.75rem, 3.5vw, 2.8rem); line-height: 1.15; letter-spacing: -.045em; }
-.core-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; margin-top: 23px; }
+.core-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-top: 23px; }
 .core-card { display: block; padding: clamp(17px, 2.5vw, 29px); border: 1px solid #d8e5dc; border-radius: 12px; color: inherit; background: white; text-decoration: none; }
 .core-card:hover { border-color: #78a88a; background: #f0f8e9; }
 .core-card > div { display: flex; justify-content: space-between; align-items: center; color: #076a41; }
@@ -54,6 +54,9 @@
 .core-demo { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 20px; box-sizing: border-box; margin-bottom: clamp(43px, 6vw, 84px); padding: clamp(23px, 4vw, 52px); border-radius: 14px; background: #102f25; color: #fff; }
 .core-demo h2 { max-width: 660px; }
 .core-demo p { margin-top: 10px; color: #d2e4da; }
+@media (max-width: 1080px) {
+  .core-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 760px) {
   .core-hero-inner, .core-grid { grid-template-columns: 1fr; }
   .core-hero h1 { font-size: clamp(2.65rem, 10vw, 4.6rem); }

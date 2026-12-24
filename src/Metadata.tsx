@@ -23,8 +23,8 @@ export default function Metadata({ path }: { path: string }) {
       <meta property="og:title" content={title} />
       <meta property="og:description" content={description} />
       <meta property="og:url" content={canonical} />
-      <meta property="og:image" content={origin + '/erp-operations.png'} />
-      <meta name="twitter:card" content="summary_large_image" />
+      {path !== '/ai' && <meta property="og:image" content={origin + '/erp-operations.png'} />}
+      <meta name="twitter:card" content={path === '/ai' ? 'summary' : 'summary_large_image'} />
     </>
   )
 }

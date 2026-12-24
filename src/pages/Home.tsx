@@ -1,5 +1,5 @@
 ﻿import { localize } from '../language'
-import { ArrowDown, ArrowUpRight, Boxes, Factory, FolderKanban, LayoutDashboard } from 'lucide-react'
+import { ArrowDown, ArrowUpRight, Bot, Boxes, Factory, FolderKanban, LayoutDashboard } from 'lucide-react'
 import { Link } from 'react-router-dom'
 
 const siteIdentity = {
@@ -26,6 +26,7 @@ const solutions = [
   { path: '/erp', icon: Boxes, title: localize("ERP Çözümleri", "ERP Solutions"), description: localize("Stok ve sipariş takibini tek yerden yapın. Depoda ne kaldığını ve ne zaman alım yapmanız gerektiğini görün.", "See what is in stock, which orders are pending and when to reorder.") },
   { path: '/production', icon: Factory, title: localize("Üretim Yönetimi", "Production Management"), description: localize("Üretim takip programıyla iş emirlerini planlayın, hangi siparişin hangi aşamada olduğunu görün.", "Plan production, manage work orders and track progress.") },
   { path: '/projects', icon: FolderKanban, title: localize("Proje Yönetimi", "Project Management"), description: localize("Görevleri ekiplerinize dağıtın, teslim tarihlerini ve proje ilerlemesini izleyin.", "Assign work to your team and keep track of deadlines and project progress.") },
+  { path: '/ai', icon: Bot, title: localize('Coreware AI', 'Coreware AI'), description: localize('Şirketinizin verilerine ve iş süreçlerine uyarlanabilecek kurumsal yapay zekâ asistanı konseptini keşfedin.', 'Explore an enterprise AI assistant concept tailored to your business data and workflows.') },
 ]
 
 export default function Home() {
@@ -36,7 +37,7 @@ export default function Home() {
         <div className="container core-hero-inner">
           <div>
             <h1>{localize("İşinizin tamamı ", "Bring your business ")}<em>{localize("tek merkezde.", "together.")}</em></h1>
-            <p>{localize("ERP, üretim ve proje yönetimi çözümleriyle ekiplerinizi ve iş süreçlerinizi bir araya getirin.", "Bring your teams and workflows together with ERP, production and project management tools.")}</p>
+            <p>{localize("ERP, üretim, proje yönetimi ve kurumsal yapay zekâ çözümlerimizle iş süreçlerinizi bir araya getirin.", "Bring your teams and workflows together with ERP, production, project management and enterprise AI solutions.")}</p>
             <div className="core-actions">
               <a className="button core-primary" href="#cozumler">{localize("Çözümleri keşfedin", "Explore solutions")} <ArrowDown size={17} /></a>
               <Link className="button core-secondary" to="/contact">{localize("Demo talep edin", "Request a demo")} <ArrowUpRight size={17} /></Link>
@@ -54,7 +55,7 @@ export default function Home() {
                   <span>{localize("Pzt", "Mon")}</span><span>{localize("Sal", "Tue")}</span><span>{localize("Çar", "Wed")}</span><span>{localize("Per", "Thu")}</span><span>{localize("Cum", "Fri")}</span><span>{localize("Cmt", "Sat")}</span><span>{localize("Paz", "Sun")}</span>
                 </div>
               </div>
-              {solutions.map(({ icon: Icon, title }) => (
+              {solutions.filter(({ path }) => path !== '/ai').map(({ icon: Icon, title }) => (
                 <div className="core-preview-row" key={title}><Icon size={17} aria-hidden="true" />{title}</div>
               ))}
             </div>
