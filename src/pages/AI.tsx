@@ -59,7 +59,7 @@ export default function AI() {
         <div className="container ai-hero-inner">
           <div className="ai-intro">
             <p className="ai-name">Coreware AI</p>
-            <h1>{localize('Kurumsal Yapay Zekâ Çözümleri', 'Your AI Assistant, Integrated with Your Business')}</h1>
+            <h1>{localize("İşinizle Entegre Yapay Zekâ Asistanınız", "Your AI Assistant, Integrated with Your Business")}</h1>
             <p className="ai-tagline">{localize("İşiniz. Verileriniz. Yapay zekânız.", "Your Business. Your Data. Your AI.")}</p>
             <p>{localize('Şirketinizin bilgi birikimi, verileri ve iş süreçleriyle entegre çalışabilecek, özelleştirilebilir bir yapay zekâ asistanı tasarlıyoruz. Mevcut yazılımlarınızla veya bağımsız olarak değerlendirilebilir.', 'We are designing a customizable AI assistant for your company’s knowledge, data and workflows. Explore it with your existing business systems or as a standalone solution.')}</p>
             <div className="ai-actions">
