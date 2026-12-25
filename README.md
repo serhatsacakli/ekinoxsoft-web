@@ -30,3 +30,15 @@ If you are developing a production application, we recommend enabling type-aware
 ```
 
 See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+
+## Canlı sitede demo talebi
+
+Form, Cloudflare Pages üzerinde `/api/demo-request` adresine gönderilir. Pages projesinin **Settings → Variables and Secrets** bölümünde üretim ortamı için şu değerleri tanımlayın.
+
+| Değişken | Değer |
+| --- | --- |
+| `RESEND_API_KEY` | Resend gönderim anahtarı. Cloudflare'da secret olarak kaydedin. |
+| `DEMO_FROM_EMAIL` | Resend'de doğrulanmış alan adındaki gönderici adresi. |
+| `DEMO_TO_EMAIL` | Demo taleplerini alacak ekip posta kutusu. |
+
+Proje kökündeki `functions/` dizinini içeren bir Pages dağıtımı yapın. Vite geliştirme sunucusu tek başına Pages Function'ı çalıştırmaz. Dağıtım sonrası formu göndererek hem Resend kaydını hem alıcı posta kutusunu kontrol edin. Ziyaretçinin adresi yanıt adresi olarak eklenir.

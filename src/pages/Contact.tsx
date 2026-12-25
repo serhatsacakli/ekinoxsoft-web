@@ -3,7 +3,7 @@ import { useState } from 'react'
 import { usePageLocation } from '../usePageLocation'
 
 export default function Contact() {
-  const [submitted, setSubmitted] = useState(false)
+  const [status, setStatus] = useState<'idle' | 'sending' | 'sent' | 'error'>('idle')
   const searchParams = new URLSearchParams(usePageLocation().search)
   const isAI = searchParams.get('service') === 'ai'
   const plan = searchParams.get('plan')
@@ -17,26 +17,44 @@ export default function Contact() {
       </div>
       <form
         className="contact-form"
-        onSubmit={(event) => {
+        onSubmit={async (event) => {
           event.preventDefault()
-          setSubmitted(true)
+          if (status === 'sending') return
+          const form = event.currentTarget
+          const fields = Object.fromEntries(new FormData(form))
+          setStatus('sending')
+          try {
+            const response = await fetch('/api/demo-request', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({ ...fields, service: isAI ? 'ai' : undefined, plan: selectedPlan }),
+            })
+            if (!response.ok || (await response.json()).ok !== true) throw new Error('Demo request failed')
+            form.reset()
+            setStatus('sent')
+          } catch {
+            setStatus('error')
+          }
         }}
       >
         <label>
           {localize("Ad Soyad", "Full name")}
-          <input required name="name" autoComplete="name" />
+          <input required name="name" maxLength={120} autoComplete="name" />
         </label>
         <label>
           {localize("E-posta", "Email")}
-          <input required name="email" type="email" autoComplete="email" />
+          <input required name="email" maxLength={254} type="email" autoComplete="email" />
         </label>
         <label>
           {localize("Mesajınız", "Your message")}
-          <textarea required name="message" placeholder={isAI ? localize("Hangi veri veya iş süreçlerinde yapay zekâ desteği istiyorsunuz?", "Which data or workflows would you like AI to support?") : localize("İhtiyacınızı kısaca anlatın.", "Briefly describe what you need.")} rows={4} />
+          <textarea required name="message" maxLength={3000} placeholder={isAI ? localize("Hangi veri veya iş süreçlerinde yapay zekâ desteği istiyorsunuz?", "Which data or workflows would you like AI to support?") : localize("İhtiyacınızı kısaca anlatın.", "Briefly describe what you need.")} rows={4} />
         </label>
-        <button className="button" type="submit">{localize("Demo talep et", "Request a demo")}</button>
+        <button className="button" type="submit" disabled={status === 'sending'}>
+          {status === 'sending' ? localize('Gönderiliyor…', 'Sending…') : localize('Demo talep et', 'Request a demo')}
+        </button>
         <p className="form-message" role="status">
-          {submitted ? localize("Form önizleme modunda. Mesajınız gönderilmedi.", "This form is in preview mode. Your message was not sent.") : localize("Bu form şu anda önizleme modunda.", "This form is currently in preview mode.")}
+          {status === 'sent' && localize('Demo talebiniz alındı.', 'We received your demo request.')}
+          {status === 'error' && localize('Talebiniz gönderilemedi. Lütfen tekrar deneyin.', 'Your request could not be sent. Please try again.')}
         </p>
       </form>
     </section>

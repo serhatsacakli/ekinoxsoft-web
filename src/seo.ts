@@ -32,8 +32,8 @@ export const pages = {
     ['About Us', 'Discover how 21/23 Coreware builds business software that helps sales, warehouse and production teams work from shared records and manage projects.'],
   ),
   '/contact': localize(
-    ['İletişim ve Yazılım Demosu', 'ERP, üretim planlama, proje yönetimi ve yapay zekâ ihtiyaçlarınız için 21/23 Coreware demo talep formunu önizleyin.'],
-    ['Contact and Software Demo', 'Preview the 21/23 Coreware demo request form for your ERP, production planning, project management and enterprise AI needs.'],
+    ['İletişim ve Yazılım Demosu', 'ERP, üretim planlama, proje yönetimi ve yapay zekâ ihtiyaçlarınız için 21/23 Coreware demo talebi gönderin.'],
+    ['Contact and Software Demo', 'Request a 21/23 Coreware demo for your ERP, production planning, project management and enterprise AI needs.'],
   ),
 }
 
