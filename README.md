@@ -42,3 +42,7 @@ Form, Cloudflare Pages üzerinde `/api/demo-request` adresine gönderilir. Pages
 | `DEMO_TO_EMAIL` | Demo taleplerini alacak ekip posta kutusu. |
 
 Proje kökündeki `functions/` dizinini içeren bir Pages dağıtımı yapın. Vite geliştirme sunucusu tek başına Pages Function'ı çalıştırmaz. Dağıtım sonrası formu göndererek hem Resend kaydını hem alıcı posta kutusunu kontrol edin. Ziyaretçinin adresi yanıt adresi olarak eklenir.
+
+## Herkese açık ürün asistanı
+
+Ürün asistanı Cloudflare Pages üzerinden Coreware AI’deki ayrı ürün servisine bağlanır. Üretim ortamında `PUBLIC_ASSISTANT_ORIGIN` değişkenini Cloudflare Tunnel HTTPS adresine, `PUBLIC_ASSISTANT_SECRET` gizli değişkenini de ürün servisinin ortak anahtarına ayarlayın. Her iki değer mevcut olduğunda sohbet düğmesi görünür. Ürün servisi yalnızca herkese açık ürün sayfalarına dayanır.

@@ -1,0 +1,36 @@
+.product-assistant {
+  position: fixed;
+  z-index: 15;
+  inset-inline-end: 1rem;
+  bottom: 1rem;
+  width: min(25rem, calc(100vw - 2rem));
+  display: grid;
+  justify-items: end;
+  gap: .6rem;
+}
+.product-assistant section {
+  width: 100%;
+  max-height: min(65dvh, 36rem);
+  overflow: auto;
+  border: 1px solid #bed6ca;
+  border-radius: 1rem;
+  padding: 1.15rem;
+  background: #f8fcfa;
+  color: #143b2d;
+  box-shadow: 0 12px 35px #102f2b30;
+}
+.product-assistant h2 { margin: 0 0 .5rem; font-size: 1.25rem; }
+.product-assistant p { margin: 0 0 1rem; }
+.product-assistant textarea {
+  width: 100%;
+  display: block;
+  padding: .5rem;
+  resize: vertical;
+  min-height: 4rem;
+  border: 1px solid #9bbcad;
+  border-radius: .55rem;
+  margin: .35rem 0 .65rem;
+  font: inherit;
+}
+.product-answer { margin-block: .75rem; white-space: pre-wrap; overflow-wrap: anywhere; }
+.product-assistant a { color: #155d40; text-decoration: underline; }
